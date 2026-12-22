@@ -224,7 +224,7 @@ class LilyPond(private val context: Context) {
         // A score that hangs LilyPond must not hang the editor: past the limit the process goes,
         // its output ends, and the compile below falls back to a one-shot run that says why.
         val watchdog = Thread {
-            try { Thread.sleep(SERVER_LIMIT_MS); serverTimedOut = true; p.destroy() } catch (_: InterruptedException) {}
+            try { sleepAwake(SERVER_LIMIT_MS); serverTimedOut = true; p.destroy() } catch (_: InterruptedException) {}
         }.apply { isDaemon = true; start() }
         try {
             val log = CappedLog()
@@ -258,13 +258,36 @@ class LilyPond(private val context: Context) {
             }
         }.apply { isDaemon = true; start() }
         val limit = if (autoCompile) AUTO_COMPILE_LIMIT_MS else SERVER_LIMIT_MS
-        if (!p.waitFor(limit, java.util.concurrent.TimeUnit.MILLISECONDS)) {
+        if (!waitAwake(p, limit)) {
             p.destroyForcibly()
             reader.join(2_000)
             return 1 to synchronized(log) { log.text(::leftOut) } + context.getString(R.string.compile_too_long)
         }
         reader.join(5_000)
         return p.exitValue() to synchronized(log) { log.text(::leftOut) }
+    }
+
+    /**
+     * Waits for [p] for [limit] of the time the app is allowed to run. An app that has been left is
+     * paused within seconds, LilyPond with it, and the clock on the wall goes on: a compile must not
+     * come back as too long for that. A second that was spent paused counts as one second at most.
+     */
+    private fun waitAwake(p: Process, limit: Long): Boolean {
+        var left = limit
+        while (left > 0) {
+            if (p.waitFor(minOf(left, 1_000L), java.util.concurrent.TimeUnit.MILLISECONDS)) return true
+            left -= 1_000
+        }
+        return false
+    }
+
+    /** As [waitAwake], with nothing to wait for but the time. */
+    private fun sleepAwake(limit: Long) {
+        var left = limit
+        while (left > 0) {
+            Thread.sleep(minOf(left, 1_000L))
+            left -= 1_000
+        }
     }
 
     /** The line that stands in the log for the lines [CappedLog] did not keep. */
