@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Engraver</string>
+
+    <!-- Files -->
+    <string name="files_none">Wähle den Ordner, in dem deine LilyPond-Dateien liegen. Partituren (.ly) werden hier aufgeführt; Dateien, die sie \\include einbinden, können daneben oder in Unterordnern liegen.</string>
+    <string name="files_choose">Ordner wählen</string>
+    <string name="files_empty">Noch keine .ly-Dateien in diesem Ordner.</string>
+    <string name="files_new">Neue Partitur</string>
+    <string name="files_new_name">score.ly</string>
+    <string name="files_reading">Ordner wird gelesen…</string>
+    <string name="files_lost">Der Ordner kann nicht mehr geöffnet werden. Wähle ihn erneut.</string>
+
+    <!-- Editor -->
+    <string name="tab_source">Quelle</string>
+    <string name="tab_score">Partitur</string>
+    <string name="tab_log">Protokoll</string>
+    <string name="compile">Kompilieren</string>
+    <string name="compiling">Wird kompiliert…</string>
+    <string name="setting_up">LilyPond wird eingerichtet, nur beim ersten Mal…</string>
+    <string name="compiled_in">In %1$s s kompiliert</string>
+    <string name="compiled_with_warnings">In %1$s s mit Warnungen kompiliert. Siehe Protokoll.</string>
+    <string name="compile_failed">LilyPond wurde mit Fehlern beendet. Siehe Protokoll.</string>
+    <!-- Added to the log when a compile ran past its two-minute limit and was stopped -->
+    <string name="compile_too_long">LilyPond hat länger als zwei Minuten gebraucht und wurde gestoppt.</string>
+    <!-- In the log, where a score printed so much that the middle of it was not kept -->
+    <plurals name="log_left_out">
+        <item quantity="one">(%1$d weitere Zeile hier, nicht gespeichert)</item>
+        <item quantity="other">(%1$d weitere Zeilen hier, nicht gespeichert)</item>
+    </plurals>
+    <string name="read_failed">Diese Partitur konnte nicht gelesen werden. Darin wurde nichts geändert.</string>
+    <string name="read_too_large">Diese Partitur ist größer als 2 MB, mehr als Engraver öffnet. Darin wurde nichts geändert.</string>
+    <string name="compile_too_large">Diese Partitur ist größer als 2 MB, mehr als Engraver kompiliert.</string>
+    <!-- Follows "LilyPond could not start:" when the open score is no longer in the chosen folder -->
+    <string name="compile_score_missing">die Partitur ist nicht mehr im gewählten Ordner.</string>
+    <string name="save_failed">Die Partitur konnte nicht gespeichert werden. „Zurück“ beendet ohne Speichern.</string>
+    <!-- A save that failed while staying in the score (Ctrl+S) -->
+    <string name="save_failed_stay">Die Partitur konnte nicht gespeichert werden.</string>
+    <string name="compile_could_not_start">LilyPond konnte nicht starten: %1$s</string>
+    <string name="saved_pdf">%1$s neben der Partitur gespeichert.</string>
+    <string name="no_score_yet">Drücke Kompilieren, um die Partitur zu setzen.</string>
+    <string name="log_empty">Noch nichts. LilyPonds Meldungen erscheinen hier nach dem Kompilieren.</string>
+    <string name="page_of">Seite %1$d von %2$d</string>
+    <string name="page_previous">Zurück</string>
+    <string name="page_next">Weiter</string>
+    <string name="cd_insert">%1$s einfügen</string>
+    <string name="unsaved">Nicht gespeichert</string>
+
+    <!-- The editor's menu (three dots), and the one on a score held down in the list -->
+    <string name="cd_more">Mehr</string>
+    <string name="menu_undo">Rückgängig</string>
+    <string name="menu_redo">Wiederholen</string>
+    <string name="menu_reindent">Neu einrücken</string>
+    <string name="menu_save_as">Speichern unter</string>
+    <string name="menu_copy">Kopieren</string>
+    <string name="menu_delete">Löschen</string>
+    <!-- The Delete row after its first tap -->
+    <string name="menu_delete_armed">Löschen — erneut tippen</string>
+    <string name="menu_open_in">In anderer App öffnen</string>
+    <string name="menu_print">Drucken</string>
+    <!-- Heading of the dialog that asks for the copy's name; %1$s is the score being copied -->
+    <string name="copy_title">%1$s kopieren</string>
+    <string name="name_save">Speichern</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="ok">OK</string>
+    <string name="name_empty">Gib einen Namen ein.</string>
+    <string name="name_taken">Es gibt bereits eine Partitur mit diesem Namen.</string>
+    <string name="name_unusable">Ein Name darf keinen Schrägstrich enthalten und nicht mit einem Bindestrich beginnen.</string>
+    <string name="save_as_failed">Die Kopie konnte nicht gespeichert werden.</string>
+    <string name="copy_failed">Die Kopie konnte nicht erstellt werden.</string>
+    <string name="delete_failed">Die Partitur konnte nicht gelöscht werden.</string>
+    <string name="share_failed">Aus dem Geteilten konnte keine Partitur erstellt werden.</string>
+    <string name="share_not_text">An Engraver kann nur Text oder eine LilyPond-Datei geteilt werden.</string>
+    <string name="share_too_large">Das Geteilte ist größer als 2 MB, mehr als Engraver öffnet.</string>
+    <string name="no_pdf_app">Keine App auf diesem Gerät öffnet PDFs.</string>
+    <string name="print_failed">Der Druck konnte nicht gestartet werden.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_folder">Ordner</string>
+    <string name="settings_folder_none">Keiner gewählt</string>
+    <!-- Which way the screen is held -->
+    <string name="settings_turn">Ausrichtung</string>
+    <!-- Portrait -->
+    <string name="settings_turn_upright">Hochformat</string>
+    <!-- Landscape -->
+    <string name="settings_turn_across">Querformat</string>
+    <!-- Landscape, upside down -->
+    <string name="settings_turn_around">Querformat, umgekehrt</string>
+    <!-- Follows the phone's rotation, read from its motion sensor -->
+    <string name="settings_turn_device">Dreht sich mit dem Telefon</string>
+    <string name="settings_text_size">Textgröße im Editor</string>
+    <string name="settings_text_size_small">Winzig</string>
+    <string name="settings_text_size_medium">Klein</string>
+    <string name="settings_text_size_house">Normal</string>
+    <string name="settings_text_size_large">Groß</string>
+    <string name="settings_text_size_note">Winzig bringt mehr von einer langen Partitur auf den Bildschirm.</string>
+    <string name="settings_fold_bars">Leisten beim Tippen</string>
+    <string name="settings_fold_bars_fold">Einklappen</string>
+    <string name="settings_fold_bars_stay">Bleiben</string>
+    <string name="settings_fold_bars_note">Solange die Tastatur offen ist, machen Titel und die Kompilieren-Leiste Platz für den Quelltext. Sie kehren zurück, sobald die Tastatur schließt.</string>
+    <!-- Side by side: shows or folds away the engraved score -->
+    <string name="score_button">Partitur</string>
+    <string name="cd_more_symbols">Weitere Symbole</string>
+    <string name="cd_score_full">Partitur im Vollbild öffnen</string>
+    <string name="play">Abspielen</string>
+    <string name="stop">Stopp</string>
+    <!-- The score's sound would not play: no working audio output, or the phone could not read the MIDI file -->
+    <string name="play_failed">Der Ton konnte nicht abgespielt werden.</string>
+    <string name="no_midi">Kein Ton: Füge \\midi { } in \\score ein, um ihn zu hören.</string>
+
+    <string name="cd_back">Zurück</string>
+    <string name="cd_about">Über</string>
+    <string name="cd_settings">Einstellungen</string>
+
+    <!-- About -->
+    <string name="about_title">Engraver %1$s</string>
+    <string name="about_what">Schreibe Musik in LilyPond und setze sie hier, ohne Server: LilyPond selbst läuft auf dem Gerät. Das PDF wird neben der Partitur gespeichert.</string>
+    <string name="about_privacy_title">Datenschutz</string>
+    <string name="about_privacy">Alles bleibt auf diesem Gerät. Die App hat keinen Internetzugang, daher wird nichts irgendwohin gesendet und nichts über dich gesammelt. Sie liest und schreibt nur den Ordner, den du wählst (mit der Ordnerauswahl von Cabinet, wenn Cabinet installiert ist, sonst mit der des Telefons), und hält während des Kompilierens eine Arbeitskopie ihrer LilyPond-Dateien innerhalb der App. Wenn Home installiert ist, fragt die App dort, ob der Dunkelmodus an ist; mehr liest sie nicht von Home und sie sendet Home nichts. „In anderer App öffnen“ und „Drucken“ übergeben das gesetzte PDF nur dann an die gewählte App oder den Drucker, wenn du es verlangst. Es gibt keine Werbung, keine Analyse und kein Tracking. Die Website-Zeile, die Kontaktadresse und der Quellcode-Link unter Über sowie die Links der einzelnen Bibliotheken unter Lizenzen öffnen Browser oder Mail-App nur, wenn du sie antippst. „Lamas füttern“ unter Über öffnet nur beim Antippen eine Spendenseite (square.link) im Browser. Die App sendet nichts dorthin; wenn du spendest, wird die Zahlung auf dieser Seite von Square abgewickelt, nicht von dieser App.</string>
+    <string name="about_terms_title">Bedingungen</string>
+    <string name="about_terms">Diese App ist freie Software unter der GNU General Public License, nur Version 3. Sie kommt ohne jede Gewährleistung: Nutzung auf eigenes Risiko. Eine Spende über „Lamas füttern“ ist freiwillig und schaltet nichts frei: Die App ist mit oder ohne Spende gleich.</string>
+    <string name="about_feed_the_llamas">Lamas füttern</string>
+    <string name="about_no_browser_address">Es ist kein Browser installiert. Die Adresse lautet %1$s.</string>
+    <string name="about_close">Schließen</string>
+    <string name="licences_title">Lizenzen</string>
+    <string name="licences_source_head">Quellcode</string>
+    <string name="licences_no_text">%s benötigt hier keinen Lizenztext.</string>
+    <string name="licences_licence">Engraver ist freie Software unter der GNU General Public License, nur Version 3. Copyright wander wildwood. Enthält GNU LilyPond, Guile und die von ihnen genutzten Bibliotheken, jede unter ihrer eigenen Lizenz, unten aufgeführt.</string>
+    <string name="licences_back">Zurück</string>
+    <string name="licences_full_head">Vollständige Texte</string>
+    <string name="licences_full_gpl">GNU General Public License v3 (Volltext)</string>
+    <string name="licences_full_apache">Apache License 2.0 (Volltext)</string>
+    <string name="licences_full_ofl">SIL Open Font License 1.1 (Volltext)</string>
+    <string name="about_write_to">Schreib an %1$s</string>
+    <string name="about_no_mail_app">Es ist keine E-Mail-App installiert. Die Adresse lautet %1$s.</string>
+    <string name="about_open_drawer">%1$s öffnen</string>
+    <string name="about_close_drawer">%1$s schließen</string>
+    <string name="about_intro_head">Was sie macht</string>
+    <string name="about_contact_head">Kontakt</string>
+    <string name="about_links_head">Links</string>
+    <string name="privacy_who_title">Wer wir sind</string>
+    <string name="privacy_who">Diese App wird von wander wildwood entwickelt, einem unabhängigen Entwickler: eine Person, kein Unternehmen. Damit ist wander wildwood verantwortlich für alles, was die App selbst verarbeitet, und das ist sehr wenig: Was du eingibst, bleibt auf diesem Gerät, sofern du es nicht selbst irgendwohin sendest, und beim Entwickler kommt nichts an.</string>
+    <string name="privacy_contact_title">So erreichst du uns</string>
+    <string name="privacy_contact">Schreib an email@wanderthe.dev, zu deinen Daten oder allem anderen.</string>
+    <string name="privacy_rights_title">Deine Rechte</string>
+    <string name="privacy_rights">Nach der DSGVO kannst du Auskunft über die zu dir gespeicherten Daten verlangen, ihre Berichtigung oder Löschung, die Einschränkung der Verarbeitung oder Widerspruch dagegen, eine Kopie mitnehmen, eine Einwilligung widerrufen und dich bei einer Aufsichtsbehörde beschweren. Da die App nichts außer den Dateien in dem von dir gewählten Ordner und einer Arbeitskopie innerhalb der App speichert, kannst du das meiste selbst tun: Lösche die App-Daten in den Android-Einstellungen oder deinstalliere die App.</string>
+    <string name="privacy_basis_title">Rechtsgrundlage und Speicherdauer</string>
+    <string name="privacy_basis">Die App übermittelt dem Entwickler keine personenbezogenen Daten, daher braucht er dafür keine Rechtsgrundlage nach der DSGVO. Was die App auf diesem Telefon tut, tut sie für dich und deinen eigenen Gebrauch.</string>
+    <string name="privacy_kept">Was die App auf diesem Telefon speichert, bleibt, bis du es löschst, die App-Daten in den Android-Einstellungen löschst oder die App deinstallierst. Was außerhalb der App gespeichert, geteilt oder synchronisiert wird, bleibt dort, bis es dort entfernt wird.</string>
+    <string name="legal_updated">Zuletzt aktualisiert am 29. Dezember 2026.</string>
+    <string name="settings_dark">Dunkelmodus</string>
+    <string name="settings_dark_on">An</string>
+    <string name="settings_dark_off">Aus</string>
+    <string name="page_arrow_previous">Vorherige Seite</string>
+    <string name="page_arrow_next">Nächste Seite</string>
+    <string name="selection_more">Mehr</string>
+</resources>
